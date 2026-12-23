@@ -1,0 +1,32 @@
+{
+  "steps": 7000,
+  "stop": "early stopping patience 5 on ultrasound val",
+  "camus_train_frames": 17439,
+  "camus_val_frames": 1793,
+  "medical": {
+    "busi": {
+      "train": 566,
+      "val": 63,
+      "rule": "every tenth image held out"
+    },
+    "fetal": {
+      "train": 7129,
+      "val": 5271,
+      "rule": "official table FETAL_PLANES_DB_data.csv"
+    }
+  },
+  "synthetic_per_epoch": 25134,
+  "val_images": {
+    "camus": 8,
+    "fetal": 4,
+    "busi": 1,
+    "phantom": 8
+  },
+  "loss": "unweighted MSE at the 40 EDM rho=7 sigmas from 100 to 0.1",
+  "lr": 0.0001,
+  "start_ultrasound_val": 0.09517970062844966,
+  "best_ultrasound_val": 0.08761235090745945,
+  "best_step": 4500,
+  "patience": 5,
+  "check_every": 500
+}

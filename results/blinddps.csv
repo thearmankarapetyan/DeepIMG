@@ -1,0 +1,5 @@
+source,dataset,task,n,fid,lpips,psnr
+paper,ffhq,motion_deblur,1000,29.49,0.281,22.24
+team_slides,ffhq,motion_deblur,100,64.27,0.178,22.83
+paper,ffhq,gaussian_deblur,1000,27.36,0.233,24.77
+team_slides,ffhq,gaussian_deblur,100,47.97,0.113,26.20
