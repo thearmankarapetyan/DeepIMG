@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this project and the original papers for the methods you use."
+title: "DeepIMG: Diffusion models for inverse imaging and ultrasound reconstruction"
+type: software
+repository-code: "https://github.com/thearmankarapetyan/DeepIMG"
+authors:
+  - given-names: "Kekeli Christ"
+    family-names: "Keli"
+  - given-names: "Aminata"
+    family-names: "Ouattara"
+  - given-names: "Arman"
+    family-names: "Karapetyan"
+  - given-names: "Gabriel"
+    family-names: "Negreiros"
+  - given-names: "Youssef"
+    family-names: "Mouhou"
