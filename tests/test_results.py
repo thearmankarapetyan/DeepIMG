@@ -38,6 +38,16 @@ class Results(unittest.TestCase):
     def test_report(self):
         self.assertEqual(report.markdown().encode("utf8"), (report.RESULTS/"README.md").read_bytes())
 
+    def test_table_widths(self):
+        for path in [ROOT/"README.md", *ROOT.glob("docs/*.md"), report.RESULTS/"README.md"]:
+            width = None
+            for line in path.read_text(encoding="utf8").splitlines():
+                if line.startswith("|"):
+                    width = width or line.count("|")
+                    self.assertEqual(line.count("|"), width, f"{path}: {line}")
+                else:
+                    width = None
+
     def test_tasks(self):
         self.assertEqual(len(run.DDIFF), 16)
         self.assertEqual(len(run.DAPS), 16)

@@ -52,7 +52,7 @@ Paper and team sample counts differ. The team values come from slide 46 of the
 26 November presentation.
 
 | Blur | Source | Images | FID ↓ | LPIPS ↓ | PSNR ↑ |
-| --- | --- | ---: | ---: | ---: |
+| --- | --- | ---: | ---: | ---: | ---: |
 | Motion | Paper | 1000 | 29.49 | 0.281 | 22.24 |
 | Motion | Team slides | 100 | 64.27 | 0.178 | 22.83 |
 | Gaussian | Paper | 1000 | 27.36 | 0.233 | 24.77 |

@@ -80,7 +80,7 @@ def markdown():
             lines.append("")
     lines += ["## BlindDPS on FFHQ", "", "Paper and team sample counts differ. "
               "The team values come from slide 46 of the 26 November presentation.", "",
-              "| Blur | Source | Images | FID ↓ | LPIPS ↓ | PSNR ↑ |", "| --- | --- | ---: | ---: | ---: |"]
+              "| Blur | Source | Images | FID ↓ | LPIPS ↓ | PSNR ↑ |", "| --- | --- | ---: | ---: | ---: | ---: |"]
     for x in read("blinddps.csv"):
         lines.append("| {task} | {source} | {n} | {fid} | {lpips} | {psnr} |".format(
             **{**x, "task": x["task"].split("_")[0].capitalize(),
