@@ -36,7 +36,7 @@ class Results(unittest.TestCase):
             self.assertEqual(len(report.read(filename)), n)
 
     def test_report(self):
-        self.assertEqual(report.markdown(), (report.RESULTS/"README.md").read_text(encoding="utf8"))
+        self.assertEqual(report.markdown().encode("utf8"), (report.RESULTS/"README.md").read_bytes())
 
     def test_tasks(self):
         self.assertEqual(len(run.DDIFF), 16)

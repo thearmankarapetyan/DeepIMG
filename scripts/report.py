@@ -109,6 +109,6 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true", help="update results/README.md")
     if parser.parse_args().write:
-        (RESULTS / "README.md").write_text(markdown(), encoding="utf-8")
+        (RESULTS / "README.md").write_bytes(markdown().encode("utf-8"))
     else:
         print(markdown())
