@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from collections import defaultdict
 import csv
+import textwrap
 from pathlib import Path
 from statistics import mean
 
@@ -72,36 +73,42 @@ def markdown():
         if task == "downsample" and method == "DDiff":
             lines += ["## " + ("FFHQ" if dataset == "ffhq" else "ImageNet"), "",
                       "| Task | Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ |",
-                      "|---|---|---:|---:|---:|"]
+                      "| --- | --- | ---: | ---: | ---: |"]
         cells = [f"{a:.{n}f} → {b:.{n}f}" for a,b,n in zip(ref, actual, [2,3,3])]
         lines.append(f"| {TASKS[task]} | {method} | " + " | ".join(cells) + " |")
         if task == "hdr" and method == "DAPS":
             lines.append("")
     lines += ["## BlindDPS on FFHQ", "", "Paper and team sample counts differ. "
               "The team values come from slide 46 of the 26 November presentation.", "",
-              "| Blur | Source | Images | FID ↓ | LPIPS ↓ | PSNR ↑ |", "|---|---|---:|---:|---:|"]
+              "| Blur | Source | Images | FID ↓ | LPIPS ↓ | PSNR ↑ |", "| --- | --- | ---: | ---: | ---: |"]
     for x in read("blinddps.csv"):
-        lines.append("| {task} | {source} | {n} | {fid} | {lpips} | {psnr} |".format(**x))
+        lines.append("| {task} | {source} | {n} | {fid} | {lpips} | {psnr} |".format(
+            **{**x, "task": x["task"].split("_")[0].capitalize(),
+               "source": "Paper" if x["source"] == "paper" else "Team slides"}
+        ))
     lines += ["", "## Simulated ultrasound", "", "Measurement → reconstruction, cases 1–3. "
               "The two evaluation pipelines use different intensity ranges.", "",
-              "| Method | Signal | PSNR ↑ | SSIM ↑ |", "|---|---|---:|---:|"]
+              "| Method | Signal | PSNR ↑ | SSIM ↑ |", "| --- | --- | ---: | ---: |"]
     for (method, mode), (p, q, s, t) in paired().items():
-        lines.append(f"| {method} | {mode} | {p:.2f} → {q:.2f} | {s:.3f} → {t:.3f} |")
+        lines.append(f"| {method} | {'B-mode' if mode == 'bmode' else 'RF'} | {p:.2f} → {q:.2f} | {s:.3f} → {t:.3f} |")
     lines += ["", "## DAPS fine-tuning", "", "Mean reconstruction PSNR in dB on cases 1–3. "
               "Variants use channel averaging and adapted weights. See [training notes](../docs/ultrasound.md).",
-              "", "| Run | B-mode | RF |", "|---|---:|---:|"]
+              "", "| Run | B-mode | RF |", "| --- | ---: | ---: |"]
     variants = read("finetuning.csv")
     for name in sorted({r["variant"] for r in variants}):
         values = [mean(float(x["recon_psnr"]) for x in variants if x["variant"] == name and
                        x["case"] in ("1", "2", "3") and x["representation"] == m)
                   for m in ("bmode", "rf")]
-        lines.append(f"| {name} | {values[0]:.2f} | {values[1]:.2f} |")
+        lines.append(f"| `{name}` | {values[0]:.2f} | {values[1]:.2f} |")
     lines += ["", "## Attention pilot", "", "Eight FFHQ inputs per setting, one draw per input.",
-              "", "| Setting | PSNR ↑ | SSIM ↑ | LPIPS ↓ |", "|---|---:|---:|---:|"]
+              "", "| Setting | PSNR ↑ | SSIM ↑ | LPIPS ↓ |", "| --- | ---: | ---: | ---: |"]
     att = read("attention.csv")
     for name in sorted({r["experiment"] for r in att}):
         p,s,l = averages([x for x in att if x["experiment"] == name], METRICS)
-        lines.append(f"| {name} | {p:.2f} | {s:.3f} | {l:.3f} |")
+        lines.append(f"| `{name}` | {p:.2f} | {s:.3f} | {l:.3f} |")
+    lines = [line if line.startswith("|") else textwrap.fill(
+        line, width=80, break_long_words=False, break_on_hyphens=False
+    ) for line in lines]
     return "\n".join(lines) + "\n"
 
 

@@ -1,11 +1,13 @@
 # Experiment tables
 
-Each cell shows **paper → DeepIMG**. Higher PSNR (dB) and SSIM are better. Lower LPIPS is better. Each team mean uses 100 images. [Read the evaluation protocol](../docs/methods.md) before comparing methods.
+Each cell shows **paper → DeepIMG**. Higher PSNR (dB) and SSIM are better. Lower
+LPIPS is better. Each team mean uses 100 images. [Read the evaluation
+protocol](../docs/methods.md) before comparing methods.
 
 ## FFHQ
 
 | Task | Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|---|---|---:|---:|---:|
+| --- | --- | ---: | ---: | ---: |
 | Super-resolution ×4 | DDiff | 30.07 → 29.77 | 0.824 → 0.817 | 0.211 → 0.218 |
 | Super-resolution ×4 | DAPS | 29.07 → 29.37 | 0.818 → 0.782 | 0.177 → 0.193 |
 | Box inpainting | DDiff | 24.88 → 24.79 | 0.831 → 0.832 | 0.110 → 0.113 |
@@ -26,7 +28,7 @@ Each cell shows **paper → DeepIMG**. Higher PSNR (dB) and SSIM are better. Low
 ## ImageNet
 
 | Task | Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|---|---|---:|---:|---:|
+| --- | --- | ---: | ---: | ---: |
 | Super-resolution ×4 | DDiff | 25.81 → 25.78 | 0.656 → 0.656 | 0.396 → 0.398 |
 | Super-resolution ×4 | DAPS | 25.89 → 25.48 | 0.694 → 0.638 | 0.276 → 0.293 |
 | Box inpainting | DDiff | 21.15 → 21.13 | 0.743 → 0.745 | 0.240 → 0.239 |
@@ -46,47 +48,50 @@ Each cell shows **paper → DeepIMG**. Higher PSNR (dB) and SSIM are better. Low
 
 ## BlindDPS on FFHQ
 
-Paper and team sample counts differ. The team values come from slide 46 of the 26 November presentation.
+Paper and team sample counts differ. The team values come from slide 46 of the
+26 November presentation.
 
 | Blur | Source | Images | FID ↓ | LPIPS ↓ | PSNR ↑ |
-|---|---|---:|---:|---:|
-| motion_deblur | paper | 1000 | 29.49 | 0.281 | 22.24 |
-| motion_deblur | team_slides | 100 | 64.27 | 0.178 | 22.83 |
-| gaussian_deblur | paper | 1000 | 27.36 | 0.233 | 24.77 |
-| gaussian_deblur | team_slides | 100 | 47.97 | 0.113 | 26.20 |
+| --- | --- | ---: | ---: | ---: |
+| Motion | Paper | 1000 | 29.49 | 0.281 | 22.24 |
+| Motion | Team slides | 100 | 64.27 | 0.178 | 22.83 |
+| Gaussian | Paper | 1000 | 27.36 | 0.233 | 24.77 |
+| Gaussian | Team slides | 100 | 47.97 | 0.113 | 26.20 |
 
 ## Simulated ultrasound
 
-Measurement → reconstruction, cases 1–3. The two evaluation pipelines use different intensity ranges.
+Measurement → reconstruction, cases 1–3. The two evaluation pipelines use
+different intensity ranges.
 
 | Method | Signal | PSNR ↑ | SSIM ↑ |
-|---|---|---:|---:|
-| DDiff | bmode | 14.43 → 7.20 | 0.187 → 0.060 |
-| DDiff | rf | 13.53 → 4.86 | -0.009 → 0.007 |
-| DAPS | bmode | 16.37 → 7.85 | 0.279 → 0.056 |
-| DAPS | rf | 19.49 → 8.22 | 0.181 → 0.042 |
+| --- | --- | ---: | ---: |
+| DDiff | B-mode | 14.43 → 7.20 | 0.187 → 0.060 |
+| DDiff | RF | 13.53 → 4.86 | -0.009 → 0.007 |
+| DAPS | B-mode | 16.37 → 7.85 | 0.279 → 0.056 |
+| DAPS | RF | 19.49 → 8.22 | 0.181 → 0.042 |
 
 ## DAPS fine-tuning
 
-Mean reconstruction PSNR in dB on cases 1–3. Variants use channel averaging and adapted weights. See [training notes](../docs/ultrasound.md).
+Mean reconstruction PSNR in dB on cases 1–3. Variants use channel averaging and
+adapted weights. See [training notes](../docs/ultrasound.md).
 
 | Run | B-mode | RF |
-|---|---:|---:|
-| simu | 5.56 | 8.24 |
-| simu_us | 5.80 | 8.67 |
-| simu_us_v2 | 5.79 | 8.71 |
-| simu_us_v3 | 5.51 | 8.20 |
-| simu_us_v4 | 5.72 | 8.62 |
+| --- | ---: | ---: |
+| `simu` | 5.56 | 8.24 |
+| `simu_us` | 5.80 | 8.67 |
+| `simu_us_v2` | 5.79 | 8.71 |
+| `simu_us_v3` | 5.51 | 8.20 |
+| `simu_us_v4` | 5.72 | 8.62 |
 
 ## Attention pilot
 
 Eight FFHQ inputs per setting, one draw per input.
 
 | Setting | PSNR ↑ | SSIM ↑ | LPIPS ↓ |
-|---|---:|---:|---:|
-| gaussian_attention | 27.64 | 0.764 | 0.198 |
-| gaussian_baseline100 | 27.90 | 0.751 | 0.196 |
-| gaussian_baseline40 | 27.85 | 0.771 | 0.193 |
-| phase_attention | 14.89 | 0.455 | 0.589 |
-| phase_baseline100 | 25.91 | 0.711 | 0.235 |
-| phase_baseline40 | 17.92 | 0.443 | 0.464 |
+| --- | ---: | ---: | ---: |
+| `gaussian_attention` | 27.64 | 0.764 | 0.198 |
+| `gaussian_baseline100` | 27.90 | 0.751 | 0.196 |
+| `gaussian_baseline40` | 27.85 | 0.771 | 0.193 |
+| `phase_attention` | 14.89 | 0.455 | 0.589 |
+| `phase_baseline100` | 25.91 | 0.711 | 0.235 |
+| `phase_baseline40` | 17.92 | 0.443 | 0.464 |
