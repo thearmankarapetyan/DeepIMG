@@ -1,0 +1,162 @@
+[
+  {
+    "dataset": "ffhq",
+    "task": "deconv",
+    "task_key": "deconv",
+    "mask_type": "box",
+    "scale": 2.9,
+    "forward_step": 50,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "ffhq",
+    "task": "downsample",
+    "task_key": "downsample",
+    "mask_type": "box",
+    "scale": 18,
+    "forward_step": 1,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "ffhq",
+    "task": "inpaint",
+    "task_key": "inpaint_box",
+    "mask_type": "box",
+    "scale": 30,
+    "forward_step": 1,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "ffhq",
+    "task": "inpaint",
+    "task_key": "inpaint_random",
+    "mask_type": "random",
+    "scale": 50,
+    "forward_step": 1,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "ffhq",
+    "task": "motion_deblur",
+    "task_key": "motion_deblur",
+    "mask_type": "box",
+    "scale": 2.9,
+    "forward_step": 80,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "ffhq",
+    "task": "phase_retrieval",
+    "task_key": "phase_retrieval",
+    "mask_type": "box",
+    "scale": 38,
+    "forward_step": 1,
+    "num_runs": 5,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "ffhq",
+    "task": "nonlinear_blur",
+    "task_key": "nonlinear_blur",
+    "mask_type": "box",
+    "scale": 2.5,
+    "forward_step": 120,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "ffhq",
+    "task": "hdr",
+    "task_key": "hdr",
+    "mask_type": "box",
+    "scale": 3.5,
+    "forward_step": 120,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "deconv",
+    "task_key": "deconv",
+    "mask_type": "box",
+    "scale": 1.8,
+    "forward_step": 50,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "downsample",
+    "task_key": "downsample",
+    "mask_type": "box",
+    "scale": 18,
+    "forward_step": 1,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "inpaint",
+    "task_key": "inpaint_box",
+    "mask_type": "box",
+    "scale": 50,
+    "forward_step": 1,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "inpaint",
+    "task_key": "inpaint_random",
+    "mask_type": "random",
+    "scale": 50,
+    "forward_step": 1,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "motion_deblur",
+    "task_key": "motion_deblur",
+    "mask_type": "box",
+    "scale": 1.5,
+    "forward_step": 80,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "phase_retrieval",
+    "task_key": "phase_retrieval",
+    "mask_type": "box",
+    "scale": 38,
+    "forward_step": 1,
+    "num_runs": 5,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "nonlinear_blur",
+    "task_key": "nonlinear_blur",
+    "mask_type": "box",
+    "scale": 2.5,
+    "forward_step": 120,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  },
+  {
+    "dataset": "imagenet",
+    "task": "hdr",
+    "task_key": "hdr",
+    "mask_type": "box",
+    "scale": 3.8,
+    "forward_step": 100,
+    "num_runs": 1,
+    "method": "admm_ddim"
+  }
+]

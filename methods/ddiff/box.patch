@@ -1,0 +1,25 @@
+--- a/ddiff_sample.py
++++ b/ddiff_sample.py
+@@ -343,3 +343,3 @@
+ 
+-def p_sample_loop(model, x_start, measurement, measurement_cond_fn, task, method, mask, scale, forward_step, record, save_root):
++def p_sample_loop(model, x_start, measurement, measurement_cond_fn, task, method, mask, scale, forward_step, record, save_root, t_gamma=90):
+ 
+@@ -391,4 +391,4 @@
+ 
+-            # Step-down policy on the measurement step size (Appendix H: a=3.3, b=0.1, t_gamma=90)
+-            anneal_factor = 3.3 if idx > 90 else 0.1
++            # Step-down policy on the measurement step size (Appendix H)
++            anneal_factor = 3.3 if idx > t_gamma else 0.1
+ 
+@@ -554,2 +554,4 @@
+ mask_type = args.mask_type
++# Table 6 specifies an earlier reduction for ImageNet square-mask inpainting.
++t_gamma = 500 if (args.dataset, task, mask_type) == ('imagenet', 'inpaint', 'box') else 90
+ 
+@@ -567,3 +569,4 @@
+     sample_fn = partial(p_sample_loop, model=model, measurement_cond_fn=conditioning,
+-                      task=task, method=method, scale=args.scale, forward_step=args.forward_step)
++                      task=task, method=method, scale=args.scale, forward_step=args.forward_step,
++                      t_gamma=t_gamma)
+ 

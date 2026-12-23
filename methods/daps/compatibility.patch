@@ -1,0 +1,40 @@
+diff --git a/eval.py b/eval.py
+index 7dc202f..99f1ba6 100644
+--- a/eval.py
++++ b/eval.py
+@@ -194,7 +194,7 @@ class StructuralSimilarityIndexMeasure(EvalFn):
+ class LearnedPerceptualImagePatchSimilarity(EvalFn):
+     cmp = 'min'  # the higher, the better
+ 
+-    def __init__(self, batch_size=128):
++    def __init__(self, batch_size=1):
+         self.batch_size = batch_size
+         self.lpips_fn = LPIPS(replace_pooling=True, reduction='none')
+ 
+diff --git a/requirements.txt b/requirements.txt
+index cfc0cbf..5638d9e 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -50,12 +50,13 @@ torchdiffeq==0.2.5
+ diffusers==0.32.2
+ huggingface-hub==0.29.3
+ importlib-metadata==8.5.0
+-regex-2024==11.6
++regex==2024.11.6
+ safetensors==0.5.3
+ zipp==3.20.2
+ tokenizers==0.20.3
+ transformers==4.46.3
+ pytorch-lightning==1.0.8
++torchtext==0.6.0
+ einops==0.8.1
+ kornia==0.7.3
+ gdown==5.2.0
+--- a/posterior_sample.py
++++ b/posterior_sample.py
+@@ -123,3 +123,4 @@
+         cur_gt = gt[s: e]
+-        cur_samples = sampler.sample(model, cur_x_start, operator, cur_y, evaluator, verbose=verbose, record=record, gt=cur_gt)
++        step_evaluator = evaluator if record or args.get('show_eval', False) else None
++        cur_samples = sampler.sample(model, cur_x_start, operator, cur_y, step_evaluator, verbose=verbose, record=record, gt=cur_gt)
+ 

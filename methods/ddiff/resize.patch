@@ -1,0 +1,12 @@
+--- a/ddiff_sample.py
++++ b/ddiff_sample.py
+@@ -439,3 +439,4 @@
+                 # Clear cache after each step
+-                torch.cuda.empty_cache()
++                if task != 'phase_retrieval':
++                    torch.cuda.empty_cache()
+ 
+@@ -500,2 +501,3 @@
+         transforms.ToTensor(),
++        transforms.Resize(256, antialias=True),
+         transforms.CenterCrop((256, 256)),

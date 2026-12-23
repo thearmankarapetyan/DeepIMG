@@ -1,0 +1,47 @@
+--- a/ddiff_sample.py
++++ b/ddiff_sample.py
+@@ -7,2 +7,4 @@
+ import argparse
++import math
++import time as _wall_clock
+ import csv
+@@ -115,2 +117,9 @@
+ model.eval()
++torch.manual_seed(20261119)
++if device.type == 'cpu':
++    # The display function normalizes its NumPy view in place.
++    _display_color = clear_color
++
++    def clear_color(image):
++        return _display_color(image.clone())
+ 
+@@ -333,9 +342,17 @@
+     grad = grad_likelihood(x_prev=x_prev, x_0_hat=x_0_hat, measurement=measurement, task=task, mask=mask)
++    grad_norm = torch.linalg.norm(grad)
++    if task == 'hdr':
++        magnitude = grad_norm.item()
++        if magnitude == 0:
++            print(f"HDR zero gradient at step {_hdr_step}. Measurement update skipped.", flush=True)
++            return x_t
++        if not math.isfinite(magnitude):
++            raise FloatingPointError(f"HDR non-finite gradient at step {_hdr_step}: {magnitude}")
+     if method=='dps':
+-      x_t -= grad * (scale / torch.linalg.norm(grad))
++      x_t -= grad * (scale / grad_norm)
+     elif method=='admm_ddim':
+-      x_t -= grad * (scale / torch.linalg.norm(grad)) * anneal_factor
++      x_t -= grad * (scale / grad_norm) * anneal_factor
+     elif method=='hqs_ddim':
+       scale = 90
+-      x_t -= grad * (scale / torch.linalg.norm(grad))
++      x_t -= grad * (scale / grad_norm)
+     return x_t
+@@ -364,3 +381,8 @@
+ 
++    global _hdr_step
++    sampler_start = _wall_clock.monotonic()
+     for idx in pbar:
++        _hdr_step = idx
++        if idx in (989, 949, 899, 799, 599, 399, 199, 0):
++            print(f"HDR t={idx} elapsed={_wall_clock.monotonic()-sampler_start:.1f}s", flush=True)
+         time = torch.tensor([idx] * img.shape[0], device=device)
